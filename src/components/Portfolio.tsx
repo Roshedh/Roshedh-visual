@@ -22,6 +22,9 @@ const photographyImages = [
   { src: statueLight, title: "Sacred Light", category: "Travel" },
   { src: drumsBlue, title: "Rhythm & Light", category: "Events" },
   { src: mountains, title: "Nature", category: "Travel" },
+  { src: djPerf, title: "DJ Performance", category: "Events" },
+  { src: concertPerf, title: "Live Concert", category: "Events" },
+  { src: firePerf1, title: "Fire Show Coverage", category: "Events" },
 ];
 
 const videographyImages = [
