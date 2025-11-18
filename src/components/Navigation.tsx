@@ -33,7 +33,7 @@ const Navigation = () => {
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           className="text-xl font-bold gradient-text"
         >
-          Roshodh S U
+          ROSHEDH S U
         </button>
 
         {/* Desktop Menu */}

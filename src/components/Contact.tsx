@@ -42,7 +42,7 @@ const Contact = () => {
               </div>
               <div>
                 <p className="font-medium">LinkedIn</p>
-                <p className="text-sm text-muted-foreground">Roshodh S U</p>
+                <p className="text-sm text-muted-foreground">ROSHEDH S U</p>
               </div>
             </div>
           </a>

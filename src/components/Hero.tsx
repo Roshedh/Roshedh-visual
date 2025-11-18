@@ -31,7 +31,7 @@ const Hero = () => {
       {/* Content */}
       <div className="relative z-10 flex h-full flex-col items-center justify-center px-4 text-center">
         <h1 className="mb-4 text-6xl font-bold tracking-tight md:text-8xl animate-fade-in">
-          <span className="block gradient-text">Roshodh S U</span>
+          <span className="block gradient-text">ROSHEDH S U</span>
         </h1>
         <p className="mb-8 max-w-2xl text-xl text-muted-foreground md:text-2xl animate-fade-in" style={{ animationDelay: "0.2s" }}>
           Photographer • Videographer • Content Creator
