@@ -10,6 +10,7 @@ import culturalRed from "@/assets/cultural-red.jpg";
 import drumsBlue from "@/assets/drums-blue.jpg";
 import templeSculpture from "@/assets/temple-sculpture.jpg";
 import statueLight from "@/assets/statue-light.jpg";
+import mountains from "@/assets/_DSC0539.jpg";
 
 const photographyImages = [
   { src: firePerf1, title: "Fire Performance", category: "Events" },
@@ -20,6 +21,7 @@ const photographyImages = [
   { src: templeSculpture, title: "Temple Architecture", category: "Travel" },
   { src: statueLight, title: "Sacred Light", category: "Travel" },
   { src: drumsBlue, title: "Rhythm & Light", category: "Events" },
+  { src: mountains, title: "Nature", category: "Travel" },
 ];
 
 const videographyImages = [
