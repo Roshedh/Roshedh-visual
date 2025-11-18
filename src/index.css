@@ -65,19 +65,27 @@ All colors MUST be HSL.
     @apply bg-background text-foreground font-sans antialiased;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   h1, h2, h3, h4, h5, h6 {
     @apply font-display;
   }
 
   .smooth-transition {
-    @apply transition-all duration-500 ease-out;
+    @apply transition-all duration-700 ease-out;
   }
 
   .hover-lift {
-    @apply transition-transform duration-300 hover:scale-105;
+    @apply transition-transform duration-500 ease-out hover:scale-105;
   }
 
   .gradient-text {
     @apply bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent;
+  }
+
+  section {
+    @apply smooth-transition;
   }
 }
