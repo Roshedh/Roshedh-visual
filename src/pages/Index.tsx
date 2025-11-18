@@ -3,12 +3,10 @@ import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Portfolio from "@/components/Portfolio";
 import Contact from "@/components/Contact";
-import CameraAnimation from "@/components/CameraAnimation";
 
 const Index = () => {
   return (
     <div className="min-h-screen">
-      <CameraAnimation />
       <Navigation />
       <Hero />
       <About />
