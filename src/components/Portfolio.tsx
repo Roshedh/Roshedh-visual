@@ -4,13 +4,18 @@ import firePerf1 from "@/assets/fire-performance-1.jpg";
 import firePerf2 from "@/assets/fire-performance-2.jpg";
 import portraitBw from "@/assets/portrait-bw.jpg";
 import umbrellaBlue from "@/assets/umbrella-blue.jpg";
-import djPerf from "@/assets/dj-performance.jpg";
-import concertPerf from "@/assets/concert-performance.jpg";
+import djPerf1 from "@/assets/dj-performance.jpg";
+import concertPerf1 from "@/assets/concert-performance.jpg";
 import culturalRed from "@/assets/cultural-red.jpg";
 import drumsBlue from "@/assets/drums-blue.jpg";
 import templeSculpture from "@/assets/temple-sculpture.jpg";
 import statueLight from "@/assets/statue-light.jpg";
 import mountains from "@/assets/_DSC0539.jpg";
+import djPerf2 from "@/assets/DJ.mp4";
+import concertPerf2 from "@/assets/concert.mp4";
+import artofculture from "@/assets/dance.mp4";
+import workofteam from "@/assets/event.mp4";
+import protectors from "@/assets/kalari.mp4";
 
 const photographyImages = [
   { src: firePerf1, title: "Fire Performance", category: "Events" },
@@ -28,9 +33,11 @@ const photographyImages = [
 ];
 
 const videographyImages = [
-  { src: djPerf, title: "DJ Performance", category: "Events" },
-  { src: concertPerf, title: "Live Concert", category: "Events" },
-  { src: firePerf1, title: "Fire Show Coverage", category: "Events" },
+  { src: djPerf2, title: "DJ Performance", category: "Events" },
+  { src: concertPerf2, title: "Live Concert", category: "Events" },
+  { src: artofculture, title: "Dance", category: "Events" },
+  { src: workofteam, title: "Dragon", category: "Events" },
+  { src: protectors, title: "Kalaripayattu", category: "Events" },
 ];
 
 const Portfolio = () => {
