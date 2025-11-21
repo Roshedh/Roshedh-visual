@@ -37,6 +37,7 @@ const videographyImages = [
   { src: concertPerf2, title: "Live Concert", category: "Events" },
   { src: artofculture, title: "Dance", category: "Events" },
   { src: workofteam, title: "Dragon", category: "Events" },
+  { src: protectors, title: "Kalaripayattu", category: "Events" },
 ];
 
 const Portfolio = () => {
