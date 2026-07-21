@@ -791,10 +791,11 @@ function initContactForm() {
         if (submitIcon) submitIcon.classList.add("animate-bounce");
 
         try {
-            const response = await fetch("api/send_email.php", {
+            const response = await fetch("https://formsubmit.co/ajax/roshrosh881@gmail.com", {
                 method: "POST",
                 headers: {
-                    "Content-Type": "application/json"
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
                 },
                 body: JSON.stringify({
                     name: nameVal,
@@ -806,11 +807,11 @@ function initContactForm() {
 
             const result = await response.json();
 
-            if (response.ok && result.success) {
-                showToast("success", "TRANSMISSION COMPLETED (Status: 200 OK)", "Your message has been dispatched successfully via SMTP.");
+            if (response.ok && (result.success === "true" || result.success === true || result.success)) {
+                showToast("success", "TRANSMISSION COMPLETED (Status: 200 OK)", "Your message has been dispatched successfully via FormSubmit.");
                 form.reset();
             } else {
-                showToast("error", "ERROR: Transmission failed", result.error || "An unknown error occurred during dispatch.");
+                showToast("error", "ERROR: Transmission failed", result.message || "An unknown error occurred during dispatch.");
             }
         } catch (error) {
             console.error("Transmission error:", error);
@@ -886,4 +887,34 @@ function showToast(type, title, description = "") {
             setTimeout(() => toast.remove(), 300);
         }
     }, 5000);
+}
+
+// ── 13. Application Security Hardening ────────────────────────────── 
+// Disable context menu and key combination inspection
+document.addEventListener('contextmenu', e => e.preventDefault());
+
+document.addEventListener('keydown', e => {
+    // Disable F12
+    if (e.key === 'F12') {
+        e.preventDefault();
+    }
+    // Disable Ctrl+Shift+I (inspect), Ctrl+Shift+J (console), Ctrl+Shift+C (element select)
+    if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C' || e.key === 'i' || e.key === 'j' || e.key === 'c')) {
+        e.preventDefault();
+    }
+    // Disable Ctrl+U (view source)
+    if (e.ctrlKey && (e.key === 'u' || e.key === 'U')) {
+        e.preventDefault();
+    }
+    // Disable Ctrl+S (save page)
+    if (e.ctrlKey && (e.key === 's' || e.key === 'S')) {
+        e.preventDefault();
+    }
+});
+
+// Production debugger trap loop (only active outside local environments)
+if (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+    setInterval(() => {
+        debugger;
+    }, 50);
 }

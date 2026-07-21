@@ -1,0 +1,12 @@
+*.php
+api/
+compile.js
+package.json
+package-lock.json
+node_modules/
+.git
+.gitignore
+.agents/
+walkthrough.md
+implementation_plan.md
+task.md
