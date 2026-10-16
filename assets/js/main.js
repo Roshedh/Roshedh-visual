@@ -175,6 +175,10 @@ function initSiteFeatures() {
 
 /* ── 4. Interactive Custom Cursor ───────────────────────────────── */
 function initCustomCursor() {
+    // Disable on mobile/touch devices
+    if (window.matchMedia("(hover: none) and (pointer: coarse)").matches || window.innerWidth < 768) {
+        return;
+    }
     const dot = document.getElementById("custom-cursor-dot");
     const ring = document.getElementById("custom-cursor-ring");
     if (!dot || !ring) return;
@@ -399,6 +403,9 @@ function initScrollEffects() {
 
 /* ── 6. Magnetic Elements ───────────────────────────────────────── */
 function initMagnetics() {
+    if (window.matchMedia("(hover: none) and (pointer: coarse)").matches || window.innerWidth < 768) {
+        return;
+    }
     document.querySelectorAll(".magnetic").forEach(container => {
         const child = container.firstElementChild;
         if (!child) return;
@@ -626,6 +633,45 @@ function initPortfolio() {
         if (e.key === "ArrowLeft") prevPhoto();
     });
 
+    // Touch Swipe Navigation & Backdrop tap to close for mobile
+    let touchStartX = 0;
+    let touchEndX = 0;
+    let touchStartY = 0;
+    let touchEndY = 0;
+
+    if (photoLightbox) {
+        photoLightbox.addEventListener("touchstart", (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+            touchStartY = e.changedTouches[0].screenY;
+        }, { passive: true });
+
+        photoLightbox.addEventListener("touchend", (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            touchEndY = e.changedTouches[0].screenY;
+            handlePhotoSwipe();
+        }, { passive: true });
+
+        // Close on background click/tap outside image and controls
+        photoLightbox.addEventListener("click", (e) => {
+            if (e.target === photoLightbox || e.target.id === "photo-lightbox") {
+                closePhotoLightbox();
+            }
+        });
+    }
+
+    function handlePhotoSwipe() {
+        const diffX = touchEndX - touchStartX;
+        const diffY = touchEndY - touchStartY;
+        // Check horizontal swipe gesture
+        if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 40) {
+            if (diffX < 0) {
+                nextPhoto(); // Swipe left -> next
+            } else {
+                prevPhoto(); // Swipe right -> prev
+            }
+        }
+    }
+
     // 4. Custom Videography Lightbox Video Engine
     const videoGridItems = document.querySelectorAll(".videography-grid-item");
     const videoLightbox = document.getElementById("video-lightbox");
@@ -687,6 +733,20 @@ function initPortfolio() {
     });
 
     if (closeVideoBtn) closeVideoBtn.addEventListener("click", closeVideoLightbox);
+    
+    // Close video lightbox on background tap/click or escape
+    if (videoLightbox) {
+        videoLightbox.addEventListener("click", (e) => {
+            if (e.target === videoLightbox) {
+                closeVideoLightbox();
+            }
+        });
+    }
+    window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && videoLightbox && !videoLightbox.classList.contains("hidden")) {
+            closeVideoLightbox();
+        }
+    });
 
     if (videoElement) {
         // Toggle play on video click
